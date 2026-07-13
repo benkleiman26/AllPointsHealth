@@ -1,0 +1,10 @@
+{
+  "name": "iron-log-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Serverless proxy that forwards Iron Log's requests to the Claude API, keeping the Anthropic key server-side.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.70.0"
+  }
+}
