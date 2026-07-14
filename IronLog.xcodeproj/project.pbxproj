@@ -21,6 +21,7 @@
 		419095600C8E9EABF39FE940 /* ActiveWorkoutComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F889BB4747BE462A5310BB9A /* ActiveWorkoutComponents.swift */; };
 		4219336321D720965EB5EE6A /* WorkoutSeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42510AE5E4EBF27FCF8D82A9 /* WorkoutSeed.swift */; };
 		4F701EC70A215F7F37E6B361 /* WelcomeSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEF01D96907850EA79458582 /* WelcomeSetupView.swift */; };
+		5259E04EE8D7387545301C37 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3546CCF1405ECC208820E429 /* Assets.xcassets */; };
 		6FE60D3D2F30517061035743 /* CoreDataQueries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD278AB500DAFE65B2AE1C3 /* CoreDataQueries.swift */; };
 		701DD1535D881DB6C1AD4437 /* EquipmentCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E05604CF8AA20FEBCF20214 /* EquipmentCatalog.swift */; };
 		750C19C2424B9A19B3180CA1 /* UserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22C1C7637F439CC6C13315CB /* UserView.swift */; };
@@ -46,6 +47,7 @@
 		1B018AEF62AC8F221837B638 /* Greeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Greeting.swift; sourceTree = "<group>"; };
 		22C1C7637F439CC6C13315CB /* UserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserView.swift; sourceTree = "<group>"; };
 		2C31207078E7747F8C205143 /* BiometricsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricsView.swift; sourceTree = "<group>"; };
+		3546CCF1405ECC208820E429 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3DD278AB500DAFE65B2AE1C3 /* CoreDataQueries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataQueries.swift; sourceTree = "<group>"; };
 		42510AE5E4EBF27FCF8D82A9 /* WorkoutSeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSeed.swift; sourceTree = "<group>"; };
 		43AFFB9839BBAB53B91E8FA8 /* TrainingProgram.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingProgram.swift; sourceTree = "<group>"; };
@@ -93,6 +95,14 @@
 				A032E3439916E8A3908C02E0 /* ClaudeProxyClient.swift */,
 			);
 			path = Networking;
+			sourceTree = "<group>";
+		};
+		3F47C8A5B2BD310177171771 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3546CCF1405ECC208820E429 /* Assets.xcassets */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		495CA01E4CE7E827A22E4F5C /* Products */ = {
@@ -241,6 +251,7 @@
 				C603C0C1420C4E2FC03ABF7C /* Navigation */,
 				32D547EF8EF9915563D56C59 /* Networking */,
 				770722C988A4632F67FCCA4F /* Persistence */,
+				3F47C8A5B2BD310177171771 /* Resources */,
 			);
 			path = IronLog;
 			sourceTree = "<group>";
@@ -277,6 +288,7 @@
 			buildConfigurationList = C72F111CCCFA6384B7653AE9 /* Build configuration list for PBXNativeTarget "IronLog" */;
 			buildPhases = (
 				5B88375E5A8E44EEE7363B59 /* Sources */,
+				14BA291800AD957122F48C92 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -322,6 +334,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		14BA291800AD957122F48C92 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5259E04EE8D7387545301C37 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		5B88375E5A8E44EEE7363B59 /* Sources */ = {
