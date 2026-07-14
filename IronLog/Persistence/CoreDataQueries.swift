@@ -99,14 +99,33 @@ extension InProgressWorkoutState {
 }
 
 extension LoggedSet {
+    /// Start-of-day for every calendar day on which any set was logged.
+    static func loggedDays(in context: NSManagedObjectContext) -> Set<Date> {
+        let calendar = Calendar.current
+        let sets = (try? context.fetch(LoggedSet.fetchRequest())) ?? []
+        return Set(sets.compactMap { $0.timestamp.map { calendar.startOfDay(for: $0) } })
+    }
+
     /// Distinct calendar days on which any set was logged during the current week.
     static func completedDaysThisWeek(in context: NSManagedObjectContext) -> Int {
         let calendar = Calendar.current
-        guard let weekStart = calendar.dateInterval(of: .weekOfYear, for: Date())?.start else { return 0 }
-        let request = LoggedSet.fetchRequest()
-        request.predicate = NSPredicate(format: "timestamp >= %@", weekStart as NSDate)
-        let sets = (try? context.fetch(request)) ?? []
-        let days = Set(sets.compactMap { $0.timestamp.map { calendar.startOfDay(for: $0) } })
-        return days.count
+        guard let week = calendar.dateInterval(of: .weekOfYear, for: Date()) else { return 0 }
+        return loggedDays(in: context).filter { week.contains($0) }.count
+    }
+
+    /// Consecutive training days ending today (or yesterday) — the streak.
+    static func currentStreak(in context: NSManagedObjectContext) -> Int {
+        let calendar = Calendar.current
+        let days = loggedDays(in: context)
+        guard !days.isEmpty else { return 0 }
+        var streak = 0
+        var cursor = calendar.startOfDay(for: Date())
+        // Allow the streak to still count if today hasn't been trained yet.
+        if !days.contains(cursor) { cursor = calendar.date(byAdding: .day, value: -1, to: cursor) ?? cursor }
+        while days.contains(cursor) {
+            streak += 1
+            cursor = calendar.date(byAdding: .day, value: -1, to: cursor) ?? cursor
+        }
+        return streak
     }
 }
