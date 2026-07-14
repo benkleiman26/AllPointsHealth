@@ -29,7 +29,12 @@ struct AppHomeView: View {
                 .padding(Theme.pagePadding)
             }
             .background(Theme.background.ignoresSafeArea())
-            .navigationDestination(for: AppRoute.self) { ComingSoonView(route: $0) }
+            .navigationDestination(for: AppRoute.self) { route in
+                switch route {
+                case .workouts: WorkoutsView()
+                default: ComingSoonView(route: route)
+                }
+            }
         }
         .preferredColorScheme(.dark)
         .tint(Theme.accent)

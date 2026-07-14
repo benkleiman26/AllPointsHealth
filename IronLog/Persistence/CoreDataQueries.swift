@@ -31,6 +31,61 @@ extension BiometricEntry {
     }
 }
 
+extension WorkoutTemplate {
+    /// All templates for the week, ordered by weekday.
+    static func allSortedByDay(in context: NSManagedObjectContext) -> [WorkoutTemplate] {
+        let request = WorkoutTemplate.fetchRequest()
+        request.sortDescriptors = [NSSortDescriptor(key: "dayOfWeek", ascending: true)]
+        return (try? context.fetch(request)) ?? []
+    }
+
+    /// The fully-built day (the one with prescriptions) — today's workout.
+    static func todaysBuilt(in context: NSManagedObjectContext) -> WorkoutTemplate? {
+        allSortedByDay(in: context).first { !$0.orderedPrescriptions.isEmpty }
+    }
+
+    var orderedPrescriptions: [ExercisePrescription] {
+        let set = (prescriptions as? Set<ExercisePrescription>) ?? []
+        return set.sorted { $0.orderIndex < $1.orderIndex }
+    }
+
+    var workingPrescriptions: [ExercisePrescription] { orderedPrescriptions.filter { !$0.isFinisher } }
+    var finisherPrescriptions: [ExercisePrescription] { orderedPrescriptions.filter { $0.isFinisher } }
+
+    /// Non-finisher prescriptions grouped into consecutive muscle-group sections,
+    /// preserving order (Chest…, then Triceps…).
+    var muscleGroupSections: [(group: String, items: [ExercisePrescription])] {
+        var sections: [(String, [ExercisePrescription])] = []
+        for rx in workingPrescriptions {
+            let group = rx.exercise?.muscleGroup ?? "—"
+            if sections.last?.0 == group {
+                sections[sections.count - 1].1.append(rx)
+            } else {
+                sections.append((group, [rx]))
+            }
+        }
+        return sections.map { ($0.0, $0.1) }
+    }
+
+    var eyebrow: String {
+        let weekday = Calendar.current.weekdaySymbols[max(0, Int(dayOfWeek) - 1) % 7]
+        return "\(weekday) · \(splitFocus ?? "") Day · Week \(weekNumber) of \(totalWeeks)"
+    }
+}
+
+extension ExercisePrescription {
+    var exerciseName: String { exercise?.name ?? "—" }
+    var muscleGroupName: String { exercise?.muscleGroup ?? "—" }
+
+    /// Weight shown as "35" or "BW" for bodyweight movements.
+    var weightDisplay: String { targetWeight > 0 ? "\(Int(targetWeight))" : "BW" }
+
+    /// Full target line, e.g. "35 × 4×8" or "BW × 1×45s".
+    var targetDisplay: String {
+        "\(weightDisplay) × \(targetSets)×\(repDisplay ?? "\(targetReps)")"
+    }
+}
+
 extension LoggedSet {
     /// Distinct calendar days on which any set was logged during the current week.
     static func completedDaysThisWeek(in context: NSManagedObjectContext) -> Int {
