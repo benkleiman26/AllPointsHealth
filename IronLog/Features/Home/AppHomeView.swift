@@ -16,10 +16,13 @@ struct AppHomeView: View {
     @State private var weightSpark: [Double] = []
     @State private var programName = TrainingProgram.hypertrophy.displayName
 
+    @State private var path: [AppRoute] = []
+    @State private var didAttemptResume = false
+
     private let dateText = Date().formatted(.dateTime.weekday(.wide).month().day())
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     header
@@ -32,13 +35,28 @@ struct AppHomeView: View {
             .navigationDestination(for: AppRoute.self) { route in
                 switch route {
                 case .workouts: WorkoutsView()
+                case .activeWorkout: ActiveWorkoutView()
                 default: ComingSoonView(route: route)
                 }
             }
         }
         .preferredColorScheme(.dark)
         .tint(Theme.accent)
-        .onAppear(perform: load)
+        .onAppear {
+            load()
+            resumeInProgressWorkoutIfNeeded()
+        }
+    }
+
+    /// On a cold launch, jump straight to the in-progress set if a workout was
+    /// left mid-session (CLAUDE.md §3.4). Runs once so popping back to Home
+    /// during the session doesn't re-trap the user in Active Workout.
+    private func resumeInProgressWorkoutIfNeeded() {
+        guard !didAttemptResume else { return }
+        didAttemptResume = true
+        if InProgressWorkoutState.singleton(in: context).isActive {
+            path = [.activeWorkout]
+        }
     }
 
     // MARK: Header

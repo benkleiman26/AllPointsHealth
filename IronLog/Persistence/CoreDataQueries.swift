@@ -86,6 +86,18 @@ extension ExercisePrescription {
     }
 }
 
+extension InProgressWorkoutState {
+    /// The single resume row (there is only ever one). Created if absent.
+    static func singleton(in context: NSManagedObjectContext) -> InProgressWorkoutState {
+        let request = InProgressWorkoutState.fetchRequest()
+        request.fetchLimit = 1
+        if let existing = (try? context.fetch(request))?.first { return existing }
+        let row = InProgressWorkoutState(context: context)
+        row.id = UUID()
+        return row
+    }
+}
+
 extension LoggedSet {
     /// Distinct calendar days on which any set was logged during the current week.
     static func completedDaysThisWeek(in context: NSManagedObjectContext) -> Int {
