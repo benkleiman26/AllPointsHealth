@@ -9,9 +9,12 @@ import Foundation
 actor ClaudeProxyClient {
     static let shared = ClaudeProxyClient()
 
-    /// Deployed Vercel proxy (stable production alias). If the deployment moves,
-    /// update this one line. Set to nil to run fully offline (AI calls no-op).
-    private let baseURL: URL? = URL(string: "https://ironlog-beryl.vercel.app/api/claude")
+    /// Deployed Vercel proxy (stable production alias):
+    ///   URL(string: "https://ironlog-beryl.vercel.app/api/claude")
+    /// Intentionally nil for now so the app makes ZERO Claude calls (no token
+    /// spend) while the AI regeneration loop is unbuilt and the app is handed to
+    /// another user. Flip to the URL above once regeneration is built + gated.
+    private let baseURL: URL? = nil
 
     enum Intent: String {
         case regeneratePlan = "regenerate_plan"
