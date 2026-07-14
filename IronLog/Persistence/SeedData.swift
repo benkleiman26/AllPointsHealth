@@ -22,6 +22,7 @@ enum SeedData {
         guard existing == 0 else { return }
 
         seedEquipment(in: context)
+        seedLimitations(in: context)
         seedBiometricHistory(in: context)
         seedCycleAndWorkouts(in: context)
 
@@ -40,6 +41,25 @@ enum SeedData {
             e.isAvailable = item.available
             e.details = item.details
             e.orderIndex = Int16(index)
+        }
+    }
+
+    /// Limitations from the mockup (CLAUDE.md §3.6). Shoulder replacement pending.
+    private static let limitations: [(name: String, detail: String, active: Bool)] = [
+        ("Right Shoulder — Overhead Press", "Capped at 20 lb", true),
+        ("Incline Bench Press", "Excluded from programming", true),
+        ("Dips", "Excluded from programming", true),
+        ("Left Knee — Deep Lunges", "Cleared", false),
+    ]
+
+    private static func seedLimitations(in context: NSManagedObjectContext) {
+        for item in limitations {
+            let l = UserLimitation(context: context)
+            l.id = UUID()
+            l.name = item.name
+            l.limitationDescription = item.detail
+            l.isActive = item.active
+            if !item.active { l.dateCleared = Date() }
         }
     }
 

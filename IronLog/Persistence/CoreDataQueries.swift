@@ -86,6 +86,35 @@ extension ExercisePrescription {
     }
 }
 
+extension EquipmentItem {
+    static func allSorted(in context: NSManagedObjectContext) -> [EquipmentItem] {
+        let request = EquipmentItem.fetchRequest()
+        request.sortDescriptors = [NSSortDescriptor(key: "orderIndex", ascending: true)]
+        return (try? context.fetch(request)) ?? []
+    }
+}
+
+extension UserLimitation {
+    static func allSorted(in context: NSManagedObjectContext) -> [UserLimitation] {
+        let request = UserLimitation.fetchRequest()
+        // Active first, then by name.
+        request.sortDescriptors = [
+            NSSortDescriptor(key: "isActive", ascending: false),
+            NSSortDescriptor(key: "name", ascending: true)
+        ]
+        return (try? context.fetch(request)) ?? []
+    }
+}
+
+extension TrainingCycle {
+    static func active(in context: NSManagedObjectContext) -> TrainingCycle? {
+        let request = TrainingCycle.fetchRequest()
+        request.predicate = NSPredicate(format: "isActive == YES")
+        request.fetchLimit = 1
+        return (try? context.fetch(request))?.first
+    }
+}
+
 extension InProgressWorkoutState {
     /// The single resume row (there is only ever one). Created if absent.
     static func singleton(in context: NSManagedObjectContext) -> InProgressWorkoutState {

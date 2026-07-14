@@ -37,6 +37,7 @@ struct AppHomeView: View {
                 case .workouts: WorkoutsView()
                 case .activeWorkout: ActiveWorkoutView()
                 case .dashboard: DashboardView()
+                case .settings: SettingsView()
                 default: ComingSoonView(route: route)
                 }
             }
