@@ -63,7 +63,7 @@ struct WorkoutsView: View {
                 .accessibilityLabel(expanded ? "Collapse workout" : "Review workout")
             }
 
-            NavigationLink(value: AppRoute.activeWorkout) {
+            NavigationLink(value: AppRoute.activeWorkout(resume: false)) {
                 Text("Begin Workout  →")
                     .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
                     .background(Theme.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))

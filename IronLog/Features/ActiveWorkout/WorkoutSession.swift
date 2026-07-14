@@ -25,18 +25,24 @@ final class WorkoutSession {
     private(set) var restRemaining = restDuration
     private var restTimer: Timer?
 
-    init(context: NSManagedObjectContext, template: WorkoutTemplate) {
+    /// - Parameter resuming: `true` only for cold-launch resume — restore the
+    ///   saved set. `false` (the "Begin Workout" button) always starts fresh at
+    ///   set 1, even if a stale in-progress state exists.
+    init(context: NSManagedObjectContext, template: WorkoutTemplate, resuming: Bool) {
         self.context = context
         self.prescriptions = template.orderedPrescriptions
         self.stateRow = InProgressWorkoutState.singleton(in: context)
 
-        // Resume if there's an active in-progress workout for this day; else start fresh.
-        if stateRow.isActive,
+        if resuming,
+           stateRow.isActive,
            stateRow.templateDayLabel == template.dayLabel,
            Int(stateRow.currentExerciseIndex) < prescriptions.count {
             currentExerciseIndex = Int(stateRow.currentExerciseIndex)
             currentSetIndex = Int(stateRow.currentSetIndex)
         } else {
+            // Fresh start: reset to the first set of the first exercise.
+            currentExerciseIndex = 0
+            currentSetIndex = 0
             stateRow.isActive = true
             stateRow.workoutDate = Date()
             stateRow.templateDayLabel = template.dayLabel

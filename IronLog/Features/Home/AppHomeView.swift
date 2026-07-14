@@ -35,7 +35,7 @@ struct AppHomeView: View {
             .navigationDestination(for: AppRoute.self) { route in
                 switch route {
                 case .workouts: WorkoutsView()
-                case .activeWorkout: ActiveWorkoutView()
+                case let .activeWorkout(resume): ActiveWorkoutView(resume: resume)
                 case .dashboard: DashboardView()
                 case .settings: SettingsView()
                 case .biometrics: BiometricsView()
@@ -59,7 +59,7 @@ struct AppHomeView: View {
         guard !didAttemptResume else { return }
         didAttemptResume = true
         if InProgressWorkoutState.singleton(in: context).isActive {
-            path = [.activeWorkout]
+            path = [.activeWorkout(resume: true)]
         }
     }
 

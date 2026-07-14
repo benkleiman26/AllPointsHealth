@@ -8,6 +8,9 @@ struct ActiveWorkoutView: View {
     @Environment(\.managedObjectContext) private var context
     @Environment(\.dismiss) private var dismiss
 
+    /// `true` only when reached via cold-launch resume; `false` from Begin Workout.
+    let resume: Bool
+
     @State private var session: WorkoutSession?
     @State private var showAdjust = false
     @State private var showDemo = false
@@ -51,7 +54,7 @@ struct ActiveWorkoutView: View {
 
     private func startIfNeeded() {
         guard session == nil, let template = WorkoutTemplate.todaysBuilt(in: context) else { return }
-        session = WorkoutSession(context: context, template: template)
+        session = WorkoutSession(context: context, template: template, resuming: resume)
     }
 
     // MARK: Main content

@@ -4,7 +4,9 @@ import Foundation
 /// phases; until then they route to `ComingSoonView`.
 enum AppRoute: Hashable {
     case workouts
-    case activeWorkout
+    /// `resume: true` restores an in-progress workout (cold-launch); `false`
+    /// starts the day fresh at set 1 (the "Begin Workout" button).
+    case activeWorkout(resume: Bool)
     case dashboard
     case biometrics
     case settings
