@@ -12,8 +12,12 @@ struct SettingsView: View {
     @State private var openPane: Pane? = .program
 
     @State private var selectedProgram: TrainingProgram = .hypertrophy
-    @State private var equipment: [EquipmentItem] = []
-    @State private var limitations: [UserLimitation] = []
+
+    @FetchRequest(sortDescriptors: [SortDescriptor(\EquipmentItem.orderIndex)])
+    private var equipment: FetchedResults<EquipmentItem>
+
+    @FetchRequest(sortDescriptors: [SortDescriptor(\UserLimitation.name)])
+    private var limitations: FetchedResults<UserLimitation>
 
     @State private var previewProgram: TrainingProgram?
     @State private var addTarget: AddItemSheet.Target?
@@ -194,7 +198,7 @@ struct SettingsView: View {
 
     private func toggleEquipment(_ item: EquipmentItem) {
         item.isAvailable.toggle()
-        save(); reload()
+        save()
         if item.isAvailable, let unlock = EquipmentCatalog.unlock(for: item.name ?? "") {
             showToast("Added \(unlock.exercise) — \(unlock.rationale)")
             fireProxy { try await ClaudeProxyClient.shared.incorporateEquipment(prompt: item.name ?? "", system: Self.planSystem) }
@@ -204,7 +208,7 @@ struct SettingsView: View {
     private func toggleLimitation(_ limit: UserLimitation) {
         limit.isActive.toggle()
         limit.dateCleared = limit.isActive ? nil : Date()
-        save(); reload()
+        save()
         if limit.isActive {
             showToast("Swapping in an alternative for \(limit.name ?? "this limitation")…")
             fireProxy { try await ClaudeProxyClient.shared.swapForLimitation(prompt: limit.name ?? "", system: Self.planSystem) }
@@ -221,7 +225,7 @@ struct SettingsView: View {
             let l = UserLimitation(context: context)
             l.id = UUID(); l.name = name; l.limitationDescription = detail; l.isActive = true
         }
-        save(); reload()
+        save()
     }
 
     // MARK: Plumbing
@@ -234,8 +238,8 @@ struct SettingsView: View {
     }
 
     private func reload() {
-        equipment = EquipmentItem.allSorted(in: context)
-        limitations = UserLimitation.allSorted(in: context)
+        // Equipment & limitations come from @FetchRequest (present at first draw,
+        // auto-refresh on save). Only the selected program is loaded here.
         if let raw = TrainingCycle.active(in: context)?.trainingProgram,
            let program = TrainingProgram(rawValue: raw) {
             selectedProgram = program

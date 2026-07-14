@@ -110,9 +110,10 @@ struct AppHomeView: View {
     private func statCard(_ label: String, value: String, valueColor: Color,
                           spark: [Double], sparkColor: Color, trend: Double? = nil) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(label).ironCaption()
+            Text(label).ironCaption().lineLimit(1).minimumScaleFactor(0.7)
             HStack(spacing: 4) {
                 Text(value).font(.ironValue(18)).foregroundStyle(valueColor)
+                    .lineLimit(1).minimumScaleFactor(0.55)
                 if let trend { trendArrow(trend) }
             }
             if spark.count > 1 { MiniSparkline(values: spark, color: sparkColor) }
@@ -124,8 +125,9 @@ struct AppHomeView: View {
 
     private var weekCard: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("This Week").ironCaption()
+            Text("This Week").ironCaption().lineLimit(1).minimumScaleFactor(0.7)
             Text("\(completedThisWeek) / 7").font(.ironValue(18)).foregroundStyle(Theme.textPrimary)
+                .lineLimit(1).minimumScaleFactor(0.55)
             HStack(spacing: 5) {
                 ForEach(0..<7, id: \.self) { i in
                     Circle()
